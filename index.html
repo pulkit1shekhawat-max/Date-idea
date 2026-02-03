@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Date?</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #f6d9a8, #d38b3f, #6f1d1b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      perspective: 1200px;
+    }
+
+    .card {
+      background: #fff6ee;
+      padding: 50px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 35px 60px rgba(0,0,0,0.25);
+      max-width: 480px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    /* 3D floating landmarks */
+    .landmarks {
+      position: absolute;
+      inset: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      color: rgba(123, 46, 46, 0.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+
+    .landmarks span {
+      animation: float3d 10s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .landmarks span:nth-child(1) {
+      animation-delay: 0s;
+      transform: translateZ(-60px);
+    }
+
+    .landmarks span:nth-child(2) {
+      animation-delay: 2s;
+      transform: translateZ(-120px);
+    }
+
+    .landmarks span:nth-child(3) {
+      animation-delay: 4s;
+      transform: translateZ(-80px);
+    }
+
+    @keyframes float3d {
+      0% {
+        transform: translateY(0px) translateZ(var(--z, -80px)) rotateX(0deg);
+      }
+      50% {
+        transform: translateY(-20px) translateZ(var(--z, -80px)) rotateX(6deg);
+      }
+      100% {
+        transform: translateY(0px) translateZ(var(--z, -80px)) rotateX(0deg);
+      }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #6f1d1b;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    p {
+      color: #5a2b20;
+      font-size: 19px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .buttons {
+      position: relative;
+      height: 75px;
+      z-index: 2;
+    }
+
+    button {
+      padding: 16px 36px;
+      font-size: 17px;
+      border-radius: 34px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #yesBtn {
+      background: #c9792f;
+      color: #fff;
+    }
+
+    #yesBtn:hover {
+      background: #a86023;
+    }
+
+    #noBtn {
+      background: #5b2626;
+      color: #fff;
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 32px;
+      font-size: 19px;
+      color: #6f1d1b;
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- 3D floating Jaipur landmarks -->
+    <div class="landmarks">
+      <span style="--z:-60px;">Hawa Mahal</span>
+      <span style="--z:-120px;">Amber Fort</span>
+      <span style="--z:-90px;">Jal Mahal</span>
+    </div>
+
+    <h1>Hey ✨</h1>
+    <p>Would you like to go on a travel date? 🌍</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💛</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="message" id="message">
+      Jaipur awaits us 🌸🏰
+    </div>
+
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    document.addEventListener("mousemove", () => {
+      const x = Math.random() * 260;
+      const y = Math.random() * 50;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
